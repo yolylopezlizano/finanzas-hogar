@@ -1,0 +1,1255 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Finanzas en el Hogar con Paz</title>
+<style>
+  :root {
+    --navy: #1b4f72;
+    --navy-dark: #153e5a;
+    --blue: #2e86c1;
+    --light-blue: #ebf5fb;
+    --green: #1e8449;
+    --light-green: #eafaf1;
+    --gold: #b7950b;
+    --light-gold: #fef9e7;
+    --coral: #c0392b;
+    --light-coral: #fdedec;
+    --bg: #f4f6f8;
+    --card: #ffffff;
+    --text: #2c3e50;
+    --muted: #5d6d7e;
+    --border: #d5dbdb;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    margin: 0;
+    padding: 0;
+    line-height: 1.4;
+  }
+  header {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-dark) 100%);
+    color: #fff;
+    padding: 16px 20px;
+    border-bottom: 4px solid var(--gold);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .brand-area h1 {
+    margin: 0;
+    font-size: 1.35rem;
+    letter-spacing: 0.3px;
+  }
+  .family-edit {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 4px;
+    background: rgba(255,255,255,0.12);
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+  }
+  .family-edit input {
+    background: transparent;
+    border: none;
+    border-bottom: 1px dashed #fef9e7;
+    color: #fef9e7;
+    font-weight: bold;
+    font-size: 0.92rem;
+    width: 190px;
+    outline: none;
+  }
+  .header-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .btn {
+    border: none;
+    border-radius: 6px;
+    padding: 8px 13px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.2s, transform 0.1s;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .btn:hover { opacity: 0.92; }
+  .btn:active { transform: scale(0.98); }
+  .btn-gold { background: var(--gold); color: #fff; }
+  .btn-green { background: var(--green); color: #fff; }
+  .btn-blue { background: var(--blue); color: #fff; }
+  .btn-coral { background: var(--coral); color: #fff; }
+  .btn-outline { background: rgba(255,255,255,0.15); color: #fff; border: 1px solid rgba(255,255,255,0.35); }
+
+  nav {
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    overflow-x: auto;
+    padding: 0 12px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+  }
+  .tab-btn {
+    background: none;
+    border: none;
+    border-bottom: 3px solid transparent;
+    padding: 13px 16px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--muted);
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .tab-btn.active {
+    color: var(--navy);
+    border-bottom-color: var(--gold);
+    background-color: #fbfcfd;
+  }
+
+  .container {
+    max-width: 1120px;
+    margin: 18px auto;
+    padding: 0 14px 40px;
+  }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+  .kpi-card {
+    background: var(--card);
+    border-radius: 10px;
+    padding: 16px;
+    border: 1px solid var(--border);
+    border-left: 5px solid var(--navy);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.03);
+  }
+  .kpi-card.green { border-left-color: var(--green); }
+  .kpi-card.coral { border-left-color: var(--coral); }
+  .kpi-card.gold { border-left-color: var(--gold); }
+  .kpi-label {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 700;
+    letter-spacing: 0.4px;
+  }
+  .kpi-val {
+    font-size: 1.65rem;
+    font-weight: 800;
+    margin: 6px 0 2px;
+    color: var(--text);
+  }
+  .kpi-sub { font-size: 0.8rem; color: var(--muted); }
+
+  .card {
+    background: var(--card);
+    border-radius: 10px;
+    padding: 18px;
+    border: 1px solid var(--border);
+    margin-bottom: 18px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.03);
+  }
+  .card h2 {
+    margin: 0 0 12px;
+    font-size: 1.1rem;
+    color: var(--navy);
+    border-bottom: 2px solid var(--light-blue);
+    padding-bottom: 6px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 16px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+  }
+  th {
+    background: var(--navy);
+    color: #fff;
+    text-align: left;
+    padding: 9px 10px;
+    font-size: 0.84rem;
+  }
+  td {
+    padding: 8px 10px;
+    border-bottom: 1px solid #eaeded;
+    vertical-align: middle;
+  }
+  tr:nth-child(even) td { background: #fafbfc; }
+  .num { text-align: right; font-variant-numeric: tabular-nums; }
+
+  input[type="text"], input[type="number"], input[type="date"], select, textarea {
+    width: 100%;
+    padding: 7px 9px;
+    border: 1px solid #ccd1d1;
+    border-radius: 6px;
+    font-size: 0.88rem;
+    font-family: inherit;
+    color: var(--text);
+  }
+  input[type="number"].inline-num {
+    width: 105px;
+    text-align: right;
+    font-weight: 600;
+  }
+
+  .prog-wrap {
+    background: #eaeded;
+    border-radius: 99px;
+    height: 10px;
+    width: 100%;
+    overflow: hidden;
+  }
+  .prog-bar {
+    height: 100%;
+    background: var(--green);
+    transition: width 0.3s;
+  }
+  .prog-bar.warn { background: #f39c12; }
+  .prog-bar.over { background: var(--coral); }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
+    align-items: end;
+    margin-bottom: 14px;
+    background: var(--light-blue);
+    padding: 12px;
+    border-radius: 8px;
+  }
+  .form-group label {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    margin-bottom: 4px;
+    color: var(--navy);
+  }
+
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 700;
+  }
+  .badge-in { background: var(--light-green); color: var(--green); }
+  .badge-out { background: var(--light-coral); color: var(--coral); }
+  .badge-ant { background: var(--light-gold); color: #9a7d0a; }
+
+  .shop-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 7px 10px;
+    border-bottom: 1px solid #eaeded;
+    gap: 8px;
+  }
+  .shop-item.checked span {
+    text-decoration: line-through;
+    color: #95a5a6;
+  }
+
+  .scripture-footer {
+    text-align: center;
+    font-size: 0.85rem;
+    color: var(--muted);
+    font-style: italic;
+    margin-top: 24px;
+  }
+
+  @media print {
+    header, nav, .btn, .form-row, .no-print { display: none !important; }
+    .tab-panel { display: block !important; page-break-after: always; }
+    body { background: #fff; }
+    .card { box-shadow: none; border: 1px solid #ccc; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand-area">
+    <h1>Finanzas en el Hogar con Paz</h1>
+    <div class="family-edit">
+      <span>Familia:</span>
+      <input type="text" id="familyNameInput" value="Ejemplo (Haz clic para editar)" oninput="saveFamilyName()">
+      <span>✏️</span>
+    </div>
+  </div>
+  <div class="header-actions">
+    <button class="btn btn-outline" onclick="loadSampleData()">🔄 Cargar Datos de Ejemplo</button>
+    <button class="btn btn-coral" onclick="clearAllData()">🧹 Limpiar Todo (Empezar en Cero)</button>
+    <button class="btn btn-gold" onclick="window.print()">🖨️ Imprimir</button>
+  </div>
+</header>
+
+<nav>
+  <button class="tab-btn active" onclick="openTab('tab-resumen', this)">🏠 Resumen General</button>
+  <button class="tab-btn" onclick="openTab('tab-presupuesto', this)">📊 Presupuesto y Comparativo</button>
+  <button class="tab-btn" onclick="openTab('tab-diario', this)">📝 Registro Diario</button>
+  <button class="tab-btn" onclick="openTab('tab-cuentas', this)">🏦 Cuentas y Saldos</button>
+  <button class="tab-btn" onclick="openTab('tab-comidas', this)">🥗 Comidas y Súper</button>
+  <button class="tab-btn" onclick="openTab('tab-costos', this)">🧮 Costeo de Recetas</button>
+</nav>
+
+<div class="container">
+
+  <!-- ==================== 1. RESUMEN GENERAL ==================== -->
+  <div id="tab-resumen" class="tab-panel active">
+    <div class="kpi-grid">
+      <div class="kpi-card green">
+        <div class="kpi-label">Ingresos Reales del Mes</div>
+        <div class="kpi-val" id="kpiIngresos">$0.00</div>
+        <div class="kpi-sub" id="kpiIngresosSub">Planeado: $0.00</div>
+      </div>
+      <div class="kpi-card coral">
+        <div class="kpi-label">Gastos y Ahorros Registrados</div>
+        <div class="kpi-val" id="kpiGastos">$0.00</div>
+        <div class="kpi-sub" id="kpiGastosSub">Planeado: $0.00</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Disponible del Mes (Ingresos - Gastos)</div>
+        <div class="kpi-val" id="kpiBalanceMes">$0.00</div>
+        <div class="kpi-sub">Flujo neto del mes actual</div>
+      </div>
+      <div class="kpi-card gold">
+        <div class="kpi-label">Saldo Total en Cuentas / Efectivo</div>
+        <div class="kpi-val" id="kpiSaldosTotal">$0.00</div>
+        <div class="kpi-sub" id="kpiDeudasSub">Deudas totales: $0.00</div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h2>
+          <span>🏦 Saldos Actuales en Cuentas</span>
+          <button class="btn btn-blue no-print" onclick="document.querySelectorAll('.tab-btn')[3].click()">Ver detalle →</button>
+        </h2>
+        <table>
+          <thead>
+            <tr><th>Cuenta</th><th class="num">Saldo Actual</th></tr>
+          </thead>
+          <tbody id="resumenCuentasBody"></tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h2>
+          <span>🎯 Consejo Familiar y Meta del Mes</span>
+        </h2>
+        <div style="margin-bottom:10px;">
+          <label style="font-size:0.82rem; font-weight:700; color:var(--navy);">Mes / Año en curso:</label>
+          <input type="text" id="mesActualInput" value="Enero 2027" oninput="saveMeta()">
+        </div>
+        <div style="margin-bottom:10px;">
+          <label style="font-size:0.82rem; font-weight:700; color:var(--navy);">Fecha de nuestro Consejo Familiar (con oración):</label>
+          <input type="text" id="fechaConsejoInput" value="Primer domingo del mes — 5:00 PM" oninput="saveMeta()">
+        </div>
+        <div>
+          <label style="font-size:0.82rem; font-weight:700; color:var(--navy);">Nuestra Meta Familiar / Espiritual del Mes:</label>
+          <textarea id="metaFamiliarInput" rows="2" oninput="saveMeta()">Pagar diezmos primero, ahorrar $150 en el Fondo de Emergencia y preparar cenas en casa 5 días a la semana.</textarea>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>
+        <span>⚡ Registro Rápido (Agrega un movimiento desde aquí)</span>
+      </h2>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Fecha</label>
+          <input type="date" id="quickFecha">
+        </div>
+        <div class="form-group">
+          <label>Tipo</label>
+          <select id="quickTipo">
+            <option value="Gasto">Gasto / Ahorro</option>
+            <option value="Ingreso">Ingreso</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Categoría</label>
+          <select id="quickCat"></select>
+        </div>
+        <div class="form-group">
+          <label>Cuenta</label>
+          <select id="quickCuenta"></select>
+        </div>
+        <div class="form-group">
+          <label>Monto ($)</label>
+          <input type="number" id="quickMonto" step="0.01" placeholder="0.00">
+        </div>
+        <div class="form-group">
+          <label>Descripción</label>
+          <input type="text" id="quickDesc" placeholder="Ej. Súper Aldi, Diezmo...">
+        </div>
+        <div class="form-group">
+          <button class="btn btn-green" style="width:100%;" onclick="addQuickTx()">+ Guardar</button>
+        </div>
+      </div>
+      <div style="font-size:0.85rem; font-weight:700; color:var(--muted); margin-bottom:6px;">Últimos 5 movimientos registrados:</div>
+      <table>
+        <thead>
+          <tr><th>Fecha</th><th>Descripción</th><th>Categoría</th><th>Cuenta</th><th class="num">Monto</th></tr>
+        </thead>
+        <tbody id="resumenUltimosBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ==================== 2. PRESUPUESTO Y COMPARATIVO ==================== -->
+  <div id="tab-presupuesto" class="tab-panel">
+    <div class="card">
+      <h2>
+        <span>📊 Presupuesto Base Cero y Comparativo Mensual</span>
+        <span style="font-size:0.82rem; font-weight:normal; color:var(--muted);">Edita la columna <strong>Planeado ($)</strong>; la columna <strong>Real ($)</strong> se calcula sola.</span>
+      </h2>
+      <div style="background:var(--light-blue); padding:10px 14px; border-radius:8px; margin-bottom:14px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
+        <div>
+          <strong>Ingreso Mensual Planeado ($):</strong>
+          <input type="number" id="ingresoPlaneadoInput" class="inline-num" step="0.01" oninput="updatePlannedIncome()">
+        </div>
+        <div>
+          <strong>Por Asignar (Meta Base Cero = $0.00):</strong>
+          <span id="porAsignarBadge" style="font-weight:800; font-size:1.05rem; color:var(--navy);">$0.00</span>
+        </div>
+      </div>
+
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Categoría (Orden de Prioridades del Señor)</th>
+              <th class="num">Planeado ($)</th>
+              <th class="num">Real ($)</th>
+              <th class="num">Diferencia ($)</th>
+              <th style="width:150px;">Progreso</th>
+            </tr>
+          </thead>
+          <tbody id="budgetTableBody"></tbody>
+          <tfoot>
+            <tr style="background:var(--light-green); font-weight:bold;">
+              <td>TOTAL GASTOS + AHORRO</td>
+              <td class="num" id="totPlaneado">$0.00</td>
+              <td class="num" id="totReal">$0.00</td>
+              <td class="num" id="totDif">$0.00</td>
+              <td></td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 3. REGISTRO DIARIO ==================== -->
+  <div id="tab-diario" class="tab-panel">
+    <div class="card">
+      <h2><span>📝 Registro Diario de Ingresos, Gastos y Ahorros</span></h2>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Fecha</label>
+          <input type="date" id="txFecha">
+        </div>
+        <div class="form-group">
+          <label>Tipo</label>
+          <select id="txTipo">
+            <option value="Gasto">Gasto / Ahorro</option>
+            <option value="Ingreso">Ingreso</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Categoría</label>
+          <select id="txCat"></select>
+        </div>
+        <div class="form-group">
+          <label>Cuenta / Método</label>
+          <select id="txCuenta"></select>
+        </div>
+        <div class="form-group">
+          <label>Monto ($)</label>
+          <input type="number" id="txMonto" step="0.01" placeholder="0.00">
+        </div>
+        <div class="form-group">
+          <label>¿Gasto Hormiga?</label>
+          <select id="txHormiga">
+            <option value="No">No (Planeado)</option>
+            <option value="Sí">Sí (Gasto hormiga)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Descripción</label>
+          <input type="text" id="txDesc" placeholder="Detalle del movimiento">
+        </div>
+        <div class="form-group">
+          <button class="btn btn-green" style="width:100%;" onclick="addFullTx()">+ Agregar</button>
+        </div>
+      </div>
+
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Fecha</th>
+              <th>Tipo</th>
+              <th>Descripción</th>
+              <th>Categoría</th>
+              <th>Cuenta</th>
+              <th class="num">Monto ($)</th>
+              <th class="no-print">Acción</th>
+            </tr>
+          </thead>
+          <tbody id="txTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 4. CUENTAS Y SALDOS ==================== -->
+  <div id="tab-cuentas" class="tab-panel">
+    <div class="grid-2">
+      <div class="card">
+        <h2><span>🏦 Cuentas Bancarias, Ahorros y Efectivo</span></h2>
+        <p style="font-size:0.83rem; color:var(--muted); margin-top:0;">Edita el <strong>Saldo Inicial ($)</strong>; el <strong>Saldo Actual</strong> suma los ingresos y resta los gastos registrados en cada cuenta.</p>
+        <table>
+          <thead>
+            <tr>
+              <th>Cuenta</th>
+              <th class="num">Saldo Inicial ($)</th>
+              <th class="num">Saldo Actual ($)</th>
+            </tr>
+          </thead>
+          <tbody id="accountsTableBody"></tbody>
+          <tfoot>
+            <tr style="background:var(--light-green); font-weight:bold;">
+              <td>TOTAL DISPONIBLE</td>
+              <td class="num" id="accInitTotal">$0.00</td>
+              <td class="num" id="accCurrTotal">$0.00</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+
+      <div class="card">
+        <h2 style="color:var(--coral);"><span>💳 Control de Deudas (Método Bola de Nieve)</span></h2>
+        <p style="font-size:0.83rem; color:var(--muted); margin-top:0;">Ordena tus deudas de la más pequeña a la más grande para ir liquidándolas una por una.</p>
+        <table>
+          <thead>
+            <tr>
+              <th>Deuda / Tarjeta</th>
+              <th class="num">Saldo Pendiente ($)</th>
+            </tr>
+          </thead>
+          <tbody id="debtsTableBody"></tbody>
+          <tfoot>
+            <tr style="background:var(--light-coral); font-weight:bold; color:var(--coral);">
+              <td>TOTAL DEUDAS</td>
+              <td class="num" id="debtTotal">$0.00</td>
+            </tr>
+          </tfoot>
+        </table>
+        <div style="margin-top:14px; padding:12px; background:var(--light-gold); border-radius:8px; font-weight:bold; display:flex; justify-content:space-between;">
+          <span>Patrimonio Neto Líquido (Disponible - Deudas):</span>
+          <span id="netWorthVal">$0.00</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 5. COMIDAS Y SÚPER ==================== -->
+  <div id="tab-comidas" class="tab-panel">
+    <div class="card">
+      <h2><span>🥗 Planificador Semanal de Comidas y Snacks</span></h2>
+      <div style="margin-bottom:12px;">
+        <label style="font-size:0.83rem; font-weight:700; color:var(--green);">Inventario en Casa (Lo que YA tengo en refrigerador/alacena para usar esta semana):</label>
+        <input type="text" id="pantryInput" placeholder="Ej. Pollo congelado, arroz, frijoles, espinaca, tomates..." oninput="saveMeals()">
+      </div>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:110px;">Día</th>
+              <th>Desayuno</th>
+              <th>Almuerzo / Lunch</th>
+              <th>Cena</th>
+              <th>Snacks / Meriendas</th>
+            </tr>
+          </thead>
+          <tbody id="mealsTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>
+        <span>🛒 Lista de Compras del Supermercado</span>
+        <span style="font-size:0.85rem; color:var(--green);">Total Estimado: <strong id="shopTotalEst">$0.00</strong></span>
+      </h2>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Categoría</label>
+          <select id="shopCat">
+            <option>Proteínas y Lácteos</option>
+            <option>Frutas y Verduras</option>
+            <option>Granos y Despensa</option>
+            <option>Snacks y Lunch</option>
+            <option>Limpieza y Hogar</option>
+            <option>Cuidado Personal / Salud</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Producto</label>
+          <input type="text" id="shopProd" placeholder="Ej. Pechuga de pollo, leche, manzanas...">
+        </div>
+        <div class="form-group">
+          <label>Costo Estimado ($)</label>
+          <input type="number" id="shopCost" step="0.01" placeholder="0.00">
+        </div>
+        <div class="form-group">
+          <button class="btn btn-green" style="width:100%;" onclick="addShopItem()">+ Añadir a la lista</button>
+        </div>
+      </div>
+      <div id="shopListContainer"></div>
+    </div>
+  </div>
+
+  <!-- ==================== 6. COSTEO DE RECETAS ==================== -->
+  <div id="tab-costos" class="tab-panel">
+    <div class="card">
+      <h2><span>🧮 Calculadora de Costos Reales (Hogar y Emprendimiento)</span></h2>
+      <div class="grid-2" style="margin-bottom:14px;">
+        <div>
+          <label style="font-size:0.82rem; font-weight:700;">Nombre del Platillo o Producto:</label>
+          <input type="text" id="recipeNameInput" value="Pechuga de Pollo a la Plancha con Arroz y Ensalada" oninput="saveRecipe()">
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+          <div>
+            <label style="font-size:0.82rem; font-weight:700;">Porciones que rinde:</label>
+            <input type="number" id="recipePortionsInput" value="4" min="1" oninput="renderRecipe()">
+          </div>
+          <div>
+            <label style="font-size:0.82rem; font-weight:700;">Precio Venta por Plato ($):</label>
+            <input type="number" id="recipeSellPriceInput" value="12.00" step="0.01" oninput="renderRecipe()">
+          </div>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Tipo</label>
+          <select id="costType">
+            <option value="Casa">Ingrediente / Condimento / Servicio (Casa)</option>
+            <option value="Negocio">Extra Negocio (Envase / Mano de obra)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Concepto</label>
+          <input type="text" id="costDesc" placeholder="Ej. 1.5 lb pechuga pollo, ajo, gas...">
+        </div>
+        <div class="form-group">
+          <label>Costo Total en Receta ($)</label>
+          <input type="number" id="costVal" step="0.01" placeholder="0.00">
+        </div>
+        <div class="form-group">
+          <button class="btn btn-green" style="width:100%;" onclick="addCostItem()">+ Agregar Insumo</button>
+        </div>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Tipo</th>
+            <th>Concepto / Insumo</th>
+            <th class="num">Costo Receta ($)</th>
+            <th class="num">Por 1 Plato ($)</th>
+            <th class="no-print">Quitar</th>
+          </tr>
+        </thead>
+        <tbody id="recipeTableBody"></tbody>
+      </table>
+
+      <div class="kpi-grid" style="margin-top:16px;">
+        <div class="kpi-card">
+          <div class="kpi-label">Costo en Casa (Por Plato)</div>
+          <div class="kpi-val" id="resCostHome">$0.00</div>
+          <div class="kpi-sub" id="resCostHomeTotal">Receta completa: $0.00</div>
+        </div>
+        <div class="kpi-card gold">
+          <div class="kpi-label">Costo Total Negocio (Por Plato)</div>
+          <div class="kpi-val" id="resCostBiz">$0.00</div>
+          <div class="kpi-sub" id="resCostBizTotal">Incluye envase y mano de obra</div>
+        </div>
+        <div class="kpi-card green">
+          <div class="kpi-label">Ganancia Limpia por Plato</div>
+          <div class="kpi-val" id="resProfit">$0.00</div>
+          <div class="kpi-sub" id="resProfitTotal">Ganancia lote completo: $0.00</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="scripture-footer">
+    «Si estáis preparados, no temeréis» (Doctrina y Convenios 38:30) • «La caridad nunca deja de ser» (1 Corintios 13:8)
+  </div>
+
+</div>
+
+<script>
+const DEFAULT_CATEGORIES = [
+  "1. Diezmos y Ofrendas",
+  "2. Ahorro / Fondo Emergencia",
+  "3. Vivienda (Renta / Hipoteca)",
+  "4. Servicios Básicos (Luz/Gas/Agua)",
+  "5. Alimentación y Hogar",
+  "6. Transporte y Gasolina",
+  "7. Salud y Cuidado Personal",
+  "8. Pago de Deudas",
+  "9. Familia, Escuela y Gustos",
+  "10. Otros / Imprevistos"
+];
+
+const DAYS = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"];
+
+let state = {};
+
+function getSampleState() {
+  return {
+    familyName: "Ejemplo (Haz clic para editar)",
+    mesActual: "Enero 2027",
+    fechaConsejo: "Primer domingo del mes — 5:00 PM",
+    metaFamiliar: "Pagar diezmos primero, ahorrar $150 en el Fondo de Emergencia y preparar cenas en casa 5 días a la semana.",
+    ingresoPlaneado: 3600,
+    planned: {
+      "1. Diezmos y Ofrendas": 360,
+      "2. Ahorro / Fondo Emergencia": 200,
+      "3. Vivienda (Renta / Hipoteca)": 1150,
+      "4. Servicios Básicos (Luz/Gas/Agua)": 260,
+      "5. Alimentación y Hogar": 550,
+      "6. Transporte y Gasolina": 320,
+      "7. Salud y Cuidado Personal": 120,
+      "8. Pago de Deudas": 250,
+      "9. Familia, Escuela y Gustos": 240,
+      "10. Otros / Imprevistos": 150
+    },
+    accounts: [
+      { id: "acc1", name: "Cuenta Cheques Principal", initial: 1250 },
+      { id: "acc2", name: "Cuenta de Ahorros (Emergencia)", initial: 1800 },
+      { id: "acc3", name: "Efectivo / Cartera", initial: 120 }
+    ],
+    debts: [
+      { id: "d1", name: "Tarjeta de Crédito 1 (Meta Bola de Nieve)", balance: 650 },
+      { id: "d2", name: "Préstamo de Auto", balance: 6400 }
+    ],
+    transactions: [
+      { id: 1, date: "2027-01-01", type: "Ingreso", cat: "Ingresos", account: "Cuenta Cheques Principal", amount: 1800, hormiga: "No", desc: "Pago quincenal #1" },
+      { id: 2, date: "2027-01-03", type: "Gasto", cat: "1. Diezmos y Ofrendas", account: "Cuenta Cheques Principal", amount: 180, hormiga: "No", desc: "Diezmo y ofrenda de ayuno" },
+      { id: 3, date: "2027-01-03", type: "Gasto", cat: "2. Ahorro / Fondo Emergencia", account: "Cuenta Cheques Principal", amount: 100, hormiga: "No", desc: "Apartado ahorro quincenal" },
+      { id: 4, date: "2027-01-04", type: "Gasto", cat: "3. Vivienda (Renta / Hipoteca)", account: "Cuenta Cheques Principal", amount: 1150, hormiga: "No", desc: "Pago mensual de vivienda" },
+      { id: 5, date: "2027-01-05", type: "Gasto", cat: "5. Alimentación y Hogar", account: "Cuenta Cheques Principal", amount: 138.50, hormiga: "No", desc: "Súper semanal Aldi y Walmart" },
+      { id: 6, date: "2027-01-06", type: "Gasto", cat: "6. Transporte y Gasolina", account: "Cuenta Cheques Principal", amount: 42.00, hormiga: "No", desc: "Gasolina QuikTrip" },
+      { id: 7, date: "2027-01-07", type: "Gasto", cat: "9. Familia, Escuela y Gustos", account: "Efectivo / Cartera", amount: 14.75, hormiga: "Sí", desc: "Cafés y snacks de paso (Gasto hormiga)" }
+    ],
+    pantry: "Pechuga de pollo congelada (2 lb), arroz blanco, frijoles negros, espinaca, huevos y tortillas.",
+    meals: {
+      "Lunes": { d: "Avena con plátano", a: "Sándwiches de pavo", c: "Pollo a la plancha con arroz y ensalada", s: "Manzanas con crema de cacahuate" },
+      "Martes": { d: "Huevos con espinaca", a: "Sobras de pollo y arroz", c: "Frijoles guisados con queso y tortillas", s: "Yogur natural" },
+      "Miércoles": { d: "Yogur con fruta", a: "Quesadillas de frijol", c: "Pasta con carne molida y ensalada", s: "Zanahorias y hummus" },
+      "Jueves": { d: "Hot cakes caseros", a: "Sobras de pasta", c: "Sopa de lentejas con verduras", s: "Palomitas caseras" },
+      "Viernes": { d: "Tostadas con aguacate", a: "Sobras sopa lentejas", c: "Tacos de pollo desmenuzado", s: "Plátanos" },
+      "Sábado": { d: "Chilaquiles con huevo", a: "Tostadas de pollo", c: "Pizza casera en familia", s: "Gelatina o fruta" },
+      "Domingo": { d: "Pan tostado y fruta", a: "Pollo al horno con papas", c: "Cena ligera: cereal o sándwich", s: "Nueces y pasas" }
+    },
+    shopping: [
+      { id: 101, cat: "Proteínas y Lácteos", prod: "Pechuga de pollo (paq 4 lb)", cost: 10.28, checked: false },
+      { id: 102, cat: "Proteínas y Lácteos", prod: "Cartón de huevos y leche", cost: 6.50, checked: false },
+      { id: 103, cat: "Frutas y Verduras", prod: "Lechuga, tomates, pepino, cebolla y ajo", cost: 6.20, checked: false },
+      { id: 104, cat: "Frutas y Verduras", prod: "Plátanos y manzanas", cost: 4.80, checked: true },
+      { id: 105, cat: "Snacks y Lunch", prod: "Yogur natural y galletas integrales", cost: 5.90, checked: false }
+    ],
+    recipe: {
+      name: "Pechuga de Pollo a la Plancha con Arroz y Ensalada",
+      portions: 4,
+      sellPrice: 12.00,
+      items: [
+        { id: 1, type: "Casa", desc: "Pechuga de pollo sin hueso (1.5 lb a $2.57/lb)", cost: 3.86 },
+        { id: 2, type: "Casa", desc: "Arroz blanco (2 tazas) + Lechuga, tomate y pepino", cost: 2.87 },
+        { id: 3, type: "Casa", desc: "Aceite, ajo, cebolla, sal, pimienta, orégano y limón", cost: 1.58 },
+        { id: 4, type: "Casa", desc: "Servicios prorrateados (gas, luz, agua, jabón)", cost: 0.65 },
+        { id: 5, type: "Negocio", desc: "Envase desechable y cubiertos (4 juegos a $0.40)", cost: 1.60 },
+        { id: 6, type: "Negocio", desc: "Mano de obra (1 hora de cocina a $12.00/hr)", cost: 12.00 }
+      ]
+    }
+  };
+}
+
+function getEmptyState() {
+  const emptyMeals = {};
+  DAYS.forEach(d => emptyMeals[d] = { d: "", a: "", c: "", s: "" });
+  const emptyPlanned = {};
+  DEFAULT_CATEGORIES.forEach(c => emptyPlanned[c] = 0);
+  return {
+    familyName: "Mi Familia",
+    mesActual: "Enero 2027",
+    fechaConsejo: "",
+    metaFamiliar: "",
+    ingresoPlaneado: 0,
+    planned: emptyPlanned,
+    accounts: [
+      { id: "acc1", name: "Cuenta Cheques Principal", initial: 0 },
+      { id: "acc2", name: "Cuenta de Ahorros", initial: 0 },
+      { id: "acc3", name: "Efectivo / Cartera", initial: 0 }
+    ],
+    debts: [
+      { id: "d1", name: "Tarjeta de Crédito 1", balance: 0 },
+      { id: "d2", name: "Préstamo / Otra Deuda", balance: 0 }
+    ],
+    transactions: [],
+    pantry: "",
+    meals: emptyMeals,
+    shopping: [],
+    recipe: {
+      name: "Mi Platillo / Producto",
+      portions: 4,
+      sellPrice: 10.00,
+      items: []
+    }
+  };
+}
+
+function init() {
+  const saved = localStorage.getItem("finanzasHogarPaz_v1");
+  state = saved ? JSON.parse(saved) : getSampleState();
+  const today = new Date().toISOString().split("T")[0];
+  document.getElementById("quickFecha").value = today;
+  document.getElementById("txFecha").value = today;
+  populateSelects();
+  renderAll();
+}
+
+function saveState() {
+  localStorage.setItem("finanzasHogarPaz_v1", JSON.stringify(state));
+}
+
+function fmt(num) {
+  const n = Number(num) || 0;
+  return n < 0 ? "-$" + Math.abs(n).toFixed(2) : "$" + n.toFixed(2);
+}
+
+function openTab(tabId, btn) {
+  document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+  document.getElementById(tabId).classList.add("active");
+  btn.classList.add("active");
+}
+
+function populateSelects() {
+  const catOpts = `<option value="Ingresos">Ingresos del Hogar</option>` +
+    DEFAULT_CATEGORIES.map(c => `<option value="${c}">${c}</option>`).join("");
+  document.getElementById("quickCat").innerHTML = catOpts;
+  document.getElementById("txCat").innerHTML = catOpts;
+  document.getElementById("quickCat").value = DEFAULT_CATEGORIES[4];
+  document.getElementById("txCat").value = DEFAULT_CATEGORIES[4];
+
+  const accOpts = state.accounts.map(a => `<option value="${a.name}">${a.name}</option>`).join("");
+  document.getElementById("quickCuenta").innerHTML = accOpts;
+  document.getElementById("txCuenta").innerHTML = accOpts;
+}
+
+function saveFamilyName() {
+  state.familyName = document.getElementById("familyNameInput").value;
+  saveState();
+}
+
+function saveMeta() {
+  state.mesActual = document.getElementById("mesActualInput").value;
+  state.fechaConsejo = document.getElementById("fechaConsejoInput").value;
+  state.metaFamiliar = document.getElementById("metaFamiliarInput").value;
+  saveState();
+}
+
+function updatePlannedIncome() {
+  state.ingresoPlaneado = parseFloat(document.getElementById("ingresoPlaneadoInput").value) || 0;
+  saveState();
+  renderAll();
+}
+
+function updatePlannedCat(cat, val) {
+  state.planned[cat] = parseFloat(val) || 0;
+  saveState();
+  renderAll();
+}
+
+function addQuickTx() {
+  const date = document.getElementById("quickFecha").value || new Date().toISOString().split("T")[0];
+  const type = document.getElementById("quickTipo").value;
+  const cat = type === "Ingreso" ? "Ingresos" : document.getElementById("quickCat").value;
+  const account = document.getElementById("quickCuenta").value;
+  const amount = parseFloat(document.getElementById("quickMonto").value);
+  const desc = document.getElementById("quickDesc").value.trim() || cat;
+  if (!amount || amount <= 0) { alert("Por favor ingresa un monto mayor a $0."); return; }
+
+  state.transactions.unshift({ id: Date.now(), date, type, cat, account, amount, hormiga: "No", desc });
+  document.getElementById("quickMonto").value = "";
+  document.getElementById("quickDesc").value = "";
+  saveState();
+  renderAll();
+}
+
+function addFullTx() {
+  const date = document.getElementById("txFecha").value || new Date().toISOString().split("T")[0];
+  const type = document.getElementById("txTipo").value;
+  const cat = type === "Ingreso" ? "Ingresos" : document.getElementById("txCat").value;
+  const account = document.getElementById("txCuenta").value;
+  const amount = parseFloat(document.getElementById("txMonto").value);
+  const hormiga = document.getElementById("txHormiga").value;
+  const desc = document.getElementById("txDesc").value.trim() || cat;
+  if (!amount || amount <= 0) { alert("Por favor ingresa un monto mayor a $0."); return; }
+
+  state.transactions.unshift({ id: Date.now(), date, type, cat, account, amount, hormiga, desc });
+  document.getElementById("txMonto").value = "";
+  document.getElementById("txDesc").value = "";
+  saveState();
+  renderAll();
+}
+
+function deleteTx(id) {
+  state.transactions = state.transactions.filter(t => t.id !== id);
+  saveState();
+  renderAll();
+}
+
+function updateAccountInit(idx, val) {
+  state.accounts[idx].initial = parseFloat(val) || 0;
+  saveState();
+  renderAll();
+}
+
+function updateDebtVal(idx, val) {
+  state.debts[idx].balance = parseFloat(val) || 0;
+  saveState();
+  renderAll();
+}
+
+function saveMeals() {
+  state.pantry = document.getElementById("pantryInput").value;
+  DAYS.forEach(d => {
+    state.meals[d] = {
+      d: document.getElementById(`m_${d}_d`).value,
+      a: document.getElementById(`m_${d}_a`).value,
+      c: document.getElementById(`m_${d}_c`).value,
+      s: document.getElementById(`m_${d}_s`).value
+    };
+  });
+  saveState();
+}
+
+function addShopItem() {
+  const cat = document.getElementById("shopCat").value;
+  const prod = document.getElementById("shopProd").value.trim();
+  const cost = parseFloat(document.getElementById("shopCost").value) || 0;
+  if (!prod) { alert("Escribe el nombre del producto."); return; }
+  state.shopping.push({ id: Date.now(), cat, prod, cost, checked: false });
+  document.getElementById("shopProd").value = "";
+  document.getElementById("shopCost").value = "";
+  saveState();
+  renderShopping();
+}
+
+function toggleShop(id) {
+  const it = state.shopping.find(i => i.id === id);
+  if (it) it.checked = !it.checked;
+  saveState();
+  renderShopping();
+}
+
+function deleteShop(id) {
+  state.shopping = state.shopping.filter(i => i.id !== id);
+  saveState();
+  renderShopping();
+}
+
+function saveRecipe() {
+  state.recipe.name = document.getElementById("recipeNameInput").value;
+  state.recipe.portions = parseInt(document.getElementById("recipePortionsInput").value) || 1;
+  state.recipe.sellPrice = parseFloat(document.getElementById("recipeSellPriceInput").value) || 0;
+  saveState();
+}
+
+function addCostItem() {
+  const type = document.getElementById("costType").value;
+  const desc = document.getElementById("costDesc").value.trim();
+  const cost = parseFloat(document.getElementById("costVal").value) || 0;
+  if (!desc || cost <= 0) { alert("Ingresa el concepto y un costo válido."); return; }
+  state.recipe.items.push({ id: Date.now(), type, desc, cost });
+  document.getElementById("costDesc").value = "";
+  document.getElementById("costVal").value = "";
+  saveState();
+  renderRecipe();
+}
+
+function deleteCostItem(id) {
+  state.recipe.items = state.recipe.items.filter(i => i.id !== id);
+  saveState();
+  renderRecipe();
+}
+
+function loadSampleData() {
+  if (confirm("¿Cargar los datos de ejemplo para ver cómo funciona la aplicación?")) {
+    state = getSampleState();
+    saveState();
+    populateSelects();
+    renderAll();
+  }
+}
+
+function clearAllData() {
+  if (confirm("¿Deseas borrar todos los datos de ejemplo y dejar la aplicación en cero para tu familia?")) {
+    state = getEmptyState();
+    saveState();
+    populateSelects();
+    renderAll();
+  }
+}
+
+function renderAll() {
+  document.getElementById("familyNameInput").value = state.familyName;
+  document.getElementById("mesActualInput").value = state.mesActual;
+  document.getElementById("fechaConsejoInput").value = state.fechaConsejo;
+  document.getElementById("metaFamiliarInput").value = state.metaFamiliar;
+  document.getElementById("ingresoPlaneadoInput").value = state.ingresoPlaneado;
+
+  // Calculate Totals
+  let realIngresos = 0;
+  let realGastos = 0;
+  const spentByCat = {};
+  DEFAULT_CATEGORIES.forEach(c => spentByCat[c] = 0);
+
+  const accDelta = {};
+  state.accounts.forEach(a => accDelta[a.name] = 0);
+
+  state.transactions.forEach(tx => {
+    if (tx.type === "Ingreso") {
+      realIngresos += tx.amount;
+      if (accDelta[tx.account] !== undefined) accDelta[tx.account] += tx.amount;
+    } else {
+      realGastos += tx.amount;
+      if (spentByCat[tx.cat] !== undefined) spentByCat[tx.cat] += tx.amount;
+      if (accDelta[tx.account] !== undefined) accDelta[tx.account] -= tx.amount;
+    }
+  });
+
+  let totPlannedExp = 0;
+  DEFAULT_CATEGORIES.forEach(c => totPlannedExp += (Number(state.planned[c]) || 0));
+
+  // Render Accounts & Debts
+  let accInitSum = 0;
+  let accCurrSum = 0;
+  let accHtml = "";
+  let resAccHtml = "";
+
+  state.accounts.forEach((acc, idx) => {
+    const curr = acc.initial + (accDelta[acc.name] || 0);
+    accInitSum += acc.initial;
+    accCurrSum += curr;
+    accHtml += `<tr>
+      <td><strong>${acc.name}</strong></td>
+      <td class="num"><input type="number" class="inline-num" step="0.01" value="${acc.initial}" onchange="updateAccountInit(${idx}, this.value)"></td>
+      <td class="num" style="font-weight:bold; color:var(--green);">${fmt(curr)}</td>
+    </tr>`;
+    resAccHtml += `<tr><td>${acc.name}</td><td class="num" style="font-weight:bold;">${fmt(curr)}</td></tr>`;
+  });
+
+  document.getElementById("accountsTableBody").innerHTML = accHtml;
+  document.getElementById("resumenCuentasBody").innerHTML = resAccHtml;
+  document.getElementById("accInitTotal").textContent = fmt(accInitSum);
+  document.getElementById("accCurrTotal").textContent = fmt(accCurrSum);
+
+  let debtSum = 0;
+  let debtHtml = "";
+  state.debts.forEach((d, idx) => {
+    debtSum += d.balance;
+    debtHtml += `<tr>
+      <td>${d.name}</td>
+      <td class="num"><input type="number" class="inline-num" step="0.01" value="${d.balance}" onchange="updateDebtVal(${idx}, this.value)"></td>
+    </tr>`;
+  });
+  document.getElementById("debtsTableBody").innerHTML = debtHtml;
+  document.getElementById("debtTotal").textContent = fmt(debtSum);
+  document.getElementById("netWorthVal").textContent = fmt(accCurrSum - debtSum);
+
+  // KPIs on Resumen
+  document.getElementById("kpiIngresos").textContent = fmt(realIngresos);
+  document.getElementById("kpiIngresosSub").textContent = `Planeado: ${fmt(state.ingresoPlaneado)}`;
+  document.getElementById("kpiGastos").textContent = fmt(realGastos);
+  document.getElementById("kpiGastosSub").textContent = `Planeado: ${fmt(totPlannedExp)}`;
+  document.getElementById("kpiBalanceMes").textContent = fmt(realIngresos - realGastos);
+  document.getElementById("kpiSaldosTotal").textContent = fmt(accCurrSum);
+  document.getElementById("kpiDeudasSub").textContent = `Deudas totales: ${fmt(debtSum)}`;
+
+  // Budget Table
+  const porAsignar = state.ingresoPlaneado - totPlannedExp;
+  const badgeEl = document.getElementById("porAsignarBadge");
+  badgeEl.textContent = fmt(porAsignar);
+  badgeEl.style.color = Math.abs(porAsignar) < 0.01 ? "var(--green)" : (porAsignar < 0 ? "var(--coral)" : "var(--navy)");
+
+  let bHtml = "";
+  DEFAULT_CATEGORIES.forEach(cat => {
+    const pl = Number(state.planned[cat]) || 0;
+    const rl = spentByCat[cat] || 0;
+    const dif = pl - rl;
+    const pct = pl > 0 ? Math.min(100, (rl / pl) * 100) : (rl > 0 ? 100 : 0);
+    const barClass = rl > pl ? "over" : (pct > 85 ? "warn" : "");
+    bHtml += `<tr>
+      <td><strong>${cat}</strong></td>
+      <td class="num"><input type="number" class="inline-num" step="0.01" value="${pl}" onchange="updatePlannedCat('${cat}', this.value)"></td>
+      <td class="num">${fmt(rl)}</td>
+      <td class="num" style="color:${dif >= 0 ? 'var(--green)' : 'var(--coral)'}; font-weight:bold;">${fmt(dif)}</td>
+      <td>
+        <div class="prog-wrap"><div class="prog-bar ${barClass}" style="width:${pct}%"></div></div>
+        <div style="font-size:0.72rem; color:var(--muted); text-align:right;">${pl > 0 ? Math.round((rl/pl)*100) : 0}%</div>
+      </td>
+    </tr>`;
+  });
+  document.getElementById("budgetTableBody").innerHTML = bHtml;
+  document.getElementById("totPlaneado").textContent = fmt(totPlannedExp);
+  document.getElementById("totReal").textContent = fmt(realGastos);
+  document.getElementById("totDif").textContent = fmt(totPlannedExp - realGastos);
+
+  // Transactions Tables
+  let txHtml = "";
+  let resUltHtml = "";
+  state.transactions.forEach((tx, idx) => {
+    const badge = tx.type === "Ingreso"
+      ? `<span class="badge badge-in">Ingreso</span>`
+      : `<span class="badge badge-out">Gasto</span>`;
+    const antBadge = tx.hormiga === "Sí" ? ` <span class="badge badge-ant">Hormiga</span>` : "";
+    txHtml += `<tr>
+      <td>${tx.date}</td>
+      <td>${badge}${antBadge}</td>
+      <td>${tx.desc}</td>
+      <td>${tx.cat}</td>
+      <td>${tx.account}</td>
+      <td class="num" style="font-weight:bold; color:${tx.type === 'Ingreso' ? 'var(--green)' : 'var(--text)'};">${fmt(tx.amount)}</td>
+      <td class="no-print"><button class="btn btn-coral" style="padding:3px 8px; font-size:0.75rem;" onclick="deleteTx(${tx.id})">✕</button></td>
+    </tr>`;
+
+    if (idx < 5) {
+      resUltHtml += `<tr>
+        <td>${tx.date}</td>
+        <td>${tx.desc}</td>
+        <td>${tx.cat}</td>
+        <td>${tx.account}</td>
+        <td class="num" style="font-weight:bold; color:${tx.type === 'Ingreso' ? 'var(--green)' : 'var(--coral)'};">${tx.type === 'Ingreso' ? '+' : '-'}${fmt(tx.amount)}</td>
+      </tr>`;
+    }
+  });
+  document.getElementById("txTableBody").innerHTML = txHtml || `<tr><td colspan="7" style="text-align:center; color:var(--muted);">Aún no hay movimientos registrados.</td></tr>`;
+  document.getElementById("resumenUltimosBody").innerHTML = resUltHtml || `<tr><td colspan="5" style="text-align:center; color:var(--muted);">Sin movimientos recientes.</td></tr>`;
+
+  // Meals
+  document.getElementById("pantryInput").value = state.pantry || "";
+  let mHtml = "";
+  DAYS.forEach(d => {
+    const m = state.meals[d] || { d: "", a: "", c: "", s: "" };
+    mHtml += `<tr>
+      <td><strong>${d}</strong></td>
+      <td><input type="text" id="m_${d}_d" value="${m.d}" oninput="saveMeals()"></td>
+      <td><input type="text" id="m_${d}_a" value="${m.a}" oninput="saveMeals()"></td>
+      <td><input type="text" id="m_${d}_c" value="${m.c}" oninput="saveMeals()"></td>
+      <td><input type="text" id="m_${d}_s" value="${m.s}" oninput="saveMeals()"></td>
+    </tr>`;
+  });
+  document.getElementById("mealsTableBody").innerHTML = mHtml;
+
+  renderShopping();
+  renderRecipe();
+}
+
+function renderShopping() {
+  let tot = 0;
+  let html = "";
+  state.shopping.forEach(it => {
+    tot += it.cost;
+    html += `<div class="shop-item ${it.checked ? 'checked' : ''}">
+      <label style="display:flex; align-items:center; gap:8px; cursor:pointer; flex:1;">
+        <input type="checkbox" ${it.checked ? 'checked' : ''} onchange="toggleShop(${it.id})" style="width:17px; height:17px;">
+        <span><strong>[${it.cat}]</strong> ${it.prod}</span>
+      </label>
+      <div style="display:flex; align-items:center; gap:10px;">
+        <strong>${fmt(it.cost)}</strong>
+        <button class="btn btn-coral no-print" style="padding:3px 7px; font-size:0.75rem;" onclick="deleteShop(${it.id})">✕</button>
+      </div>
+    </div>`;
+  });
+  document.getElementById("shopListContainer").innerHTML = html || `<p style="color:var(--muted); font-size:0.88rem;">Tu lista de compras está vacía.</p>`;
+  document.getElementById("shopTotalEst").textContent = fmt(tot);
+}
+
+function renderRecipe() {
+  saveRecipe();
+  const portions = state.recipe.portions || 1;
+  const sellPrice = state.recipe.sellPrice || 0;
+  let homeTotal = 0;
+  let extraTotal = 0;
+  let html = "";
+
+  state.recipe.items.forEach(it => {
+    if (it.type === "Casa") homeTotal += it.cost;
+    else extraTotal += it.cost;
+    html += `<tr>
+      <td><span class="badge ${it.type === 'Casa' ? 'badge-in' : 'badge-ant'}">${it.type}</span></td>
+      <td>${it.desc}</td>
+      <td class="num">${fmt(it.cost)}</td>
+      <td class="num">${fmt(it.cost / portions)}</td>
+      <td class="no-print"><button class="btn btn-coral" style="padding:3px 8px; font-size:0.75rem;" onclick="deleteCostItem(${it.id})">✕</button></td>
+    </tr>`;
+  });
+
+  const bizTotal = homeTotal + extraTotal;
+  const homePer = homeTotal / portions;
+  const bizPer = bizTotal / portions;
+  const profitPer = sellPrice - bizPer;
+
+  document.getElementById("recipeTableBody").innerHTML = html;
+  document.getElementById("resCostHome").textContent = fmt(homePer);
+  document.getElementById("resCostHomeTotal").textContent = `Receta completa (${portions} porciones): ${fmt(homeTotal)}`;
+  document.getElementById("resCostBiz").textContent = fmt(bizPer);
+  document.getElementById("resCostBizTotal").textContent = `Lote completo (${portions} porciones): ${fmt(bizTotal)}`;
+  document.getElementById("resProfit").textContent = fmt(profitPer);
+  document.getElementById("resProfitTotal").textContent = `Ganancia lote completo: ${fmt(profitPer * portions)}`;
+}
+
+init();
+</script>
+</body>
+</html>
