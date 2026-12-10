@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Comidas, Súper y Costeo de Recetas - Finanzas del Hogar</title>
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<style>
+  :root {
+    --primary: #1e3a5f;
+    --primary-light: #2b548a;
+    --accent: #2e7d32;
+    --danger: #c62828;
+    --warn: #d97706;
+    --bg: #f4f6f9;
+    --card: #ffffff;
+    --text: #1f2937;
+    --muted: #6b7280;
+    --border: #e5e7eb;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+  body { background: var(--bg); color: var(--text); padding-bottom: 40px; }
+  header {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+    color: #fff;
+    padding: 18px 24px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+  }
+  .header-top {
+    max-width: 1240px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .title-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+  }
+  .title-group h1 { font-size: 1.5rem; font-weight: 700; letter-spacing: -0.3px; }
+  .family-badge {
+    background: rgba(255,255,255,0.15);
+    border: 1px dashed rgba(255,255,255,0.6);
+    border-radius: 8px;
+    color: #ffffff;
+    font-size: 1.4rem;
+    font-weight: 700;
+    padding: 4px 12px;
+    min-width: 200px;
+    outline: none;
+  }
+  .family-badge::placeholder { color: rgba(255,255,255,0.75); font-weight: 400; font-size: 1.05rem; }
+  .header-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .btn {
+    border: none;
+    border-radius: 8px;
+    padding: 8px 13px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: opacity 0.2s, transform 0.1s;
+    text-decoration: none;
+  }
+  .btn:hover { opacity: 0.92; }
+  .btn:active { transform: scale(0.98); }
+  .btn-back { background: #f59e0b; color: #fff; }
+  .btn-drive { background: #ffffff; color: #1e3a5f; box-shadow: 0 2px 5px rgba(0,0,0,0.15); }
+  .btn-drive.connected { background: #e8f5e9; color: #1b5e20; border: 1px solid #81c784; }
+  .btn-save { background: #2e7d32; color: #fff; }
+  .btn-load { background: rgba(255,255,255,0.18); color: #fff; border: 1px solid rgba(255,255,255,0.4); }
+  .btn-zero { background: #475569; color: #fff; border: 1px solid rgba(255,255,255,0.25); }
+  .btn-demo { background: #0284c7; color: #fff; }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-danger { background: var(--danger); color: #fff; padding: 5px 9px; font-size: 0.8rem; }
+  .btn-sm { padding: 6px 11px; font-size: 0.82rem; }
+  .status-bar {
+    max-width: 1240px;
+    margin: 10px auto 0;
+    font-size: 0.82rem;
+    color: rgba(255,255,255,0.9);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .nav-tabs {
+    max-width: 1240px;
+    margin: 18px auto 0;
+    padding: 0 16px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .tab-btn {
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 0.92rem;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .tab-btn.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+    box-shadow: 0 2px 6px rgba(30,58,95,0.25);
+  }
+  .container { max-width: 1240px; margin: 18px auto; padding: 0 16px; }
+  .section { display: none; }
+  .section.active { display: block; }
+  .card {
+    background: var(--card);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    border: 1px solid var(--border);
+    margin-bottom: 18px;
+  }
+  .card h2 { font-size: 1.12rem; color: var(--primary); margin-bottom: 14px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+  .kpi {
+    background: var(--card);
+    padding: 16px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    border-left: 5px solid var(--primary);
+  }
+  .kpi.green { border-left-color: #2e7d32; }
+  .kpi.amber { border-left-color: #d97706; }
+  .kpi.blue { border-left-color: #1565c0; }
+  .kpi-label { font-size: 0.83rem; color: var(--muted); font-weight: 600; }
+  .kpi-val { font-size: 1.55rem; font-weight: 700; margin-top: 6px; }
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px;
+    align-items: end;
+  }
+  label { display: block; font-size: 0.82rem; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+  input, select {
+    width: 100%;
+    padding: 9px 11px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 0.92rem;
+    background: #fff;
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+  th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); }
+  th { background: #f9fafb; font-weight: 600; color: var(--muted); font-size: 0.82rem; text-transform: uppercase; }
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 14px;
+  }
+  .day-card {
+    background: #f9fafb;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px;
+  }
+  .day-card h3 { font-size: 0.98rem; color: var(--primary); margin-bottom: 10px; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+  .day-field { margin-bottom: 8px; }
+  .day-field span { font-size: 0.76rem; font-weight: 700; color: var(--muted); display: block; margin-bottom: 2px; }
+  .recipe-box {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+    margin-bottom: 14px;
+  }
+  .toast {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #1f2937;
+    color: #fff;
+    padding: 12px 18px;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    z-index: 999;
+    display: none;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <div class="title-group">
+      <a href="index.html" class="btn btn-back">⬅️ Volver a Presupuesto</a>
+      <h1>🥗 Comidas, Súper y Costeo</h1>
+      <input type="text" id="familyName" class="family-badge" placeholder="Apellido de tu familia..." oninput="saveLocal()">
+    </div>
+    <div class="header-actions">
+      <button id="driveBtn" class="btn btn-drive" onclick="handleDriveAuth()">☁️ Conectar Google Drive</button>
+      <button id="driveSyncBtn" class="btn btn-save" style="display:none;" onclick="syncToDrive()">☁️ Guardar en Drive</button>
+      <button class="btn btn-save" onclick="exportJSON()">💾 Respaldo Local</button>
+      <button class="btn btn-load" onclick="document.getElementById('fileInput').click()">📂 Cargar</button>
+      <input type="file" id="fileInput" accept=".json" style="display:none" onchange="importJSON(event)">
+      <button class="btn btn-zero" onclick="resetToZero()">🧹 Poner en 0</button>
+      <button class="btn btn-demo" onclick="loadExampleData(true)">✨ Ver Ejemplo</button>
+    </div>
+  </div>
+  <div class="status-bar">
+    <span id="driveStatus">☁️ Modo local (conecta tu Gmail para guardar tus menús, compras y recetas en Google Drive)</span>
+    <span id="lastSaved">✅ Guardado en este dispositivo</span>
+  </div>
+</header>
+
+<div class="nav-tabs">
+  <button class="tab-btn active" onclick="showTab('super', this)">🛒 Lista de Súper y Compras</button>
+  <button class="tab-btn" onclick="showTab('menu', this)">📅 Planificador de Menú Semanal</button>
+  <button class="tab-btn" onclick="showTab('costeo', this)">🍲 Costeo de Recetas y Platos</button>
+</div>
+
+<div class="container">
+
+  <div id="tab-super" class="section active">
+    <div class="kpi-grid">
+      <div class="kpi amber"><div class="kpi-label">Total Estimado del Súper</div><div class="kpi-val" id="kpiShopTotal">$0.00</div></div>
+      <div class="kpi green"><div class="kpi-label">Ya en el Carrito (Comprado)</div><div class="kpi-val" id="kpiShopBought">$0.00</div></div>
+      <div class="kpi blue"><div class="kpi-label">Pendiente por Comprar</div><div class="kpi-val" id="kpiShopPending">$0.00</div></div>
+    </div>
+
+    <div class="card">
+      <h2>➕ Agregar Producto a la Lista de Compras</h2>
+      <div class="form-grid">
+        <div><label>Producto / Ingrediente</label><input type="text" id="shopName" placeholder="Ej. Pechuga de pollo, Arroz"></div>
+        <div>
+          <label>Pasillo / Categoría</label>
+          <select id="shopCat">
+            <option value="Carnes y Proteínas">Carnes y Proteínas</option>
+            <option value="Frutas y Verduras">Frutas y Verduras</option>
+            <option value="Abarrotes y Granos">Abarrotes y Granos</option>
+            <option value="Lácteos y Huevos">Lácteos y Huevos</option>
+            <option value="Limpieza e Higiene">Limpieza e Higiene</option>
+            <option value="Otros">Otros</option>
+          </select>
+        </div>
+        <div><label>Cantidad</label><input type="number" id="shopQty" step="0.1" value="1"></div>
+        <div><label>Precio Unitario Estimado ($)</label><input type="number" id="shopPrice" step="0.01" placeholder="0.00"></div>
+        <div><button class="btn btn-primary" style="width:100%; justify-content:center;" onclick="addShopItem()">+ Agregar</button></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>🛒 Lista del Supermercado <button class="btn btn-sm btn-danger" onclick="clearCheckedShop()">Limpiar marcados</button></h2>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr><th>Listo</th><th>Producto</th><th>Pasillo</th><th>Cant.</th><th>Precio Unit.</th><th>Subtotal</th><th></th></tr>
+          </thead>
+          <tbody id="shopTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div id="tab-menu" class="section">
+    <div class="card">
+      <h2>📅 Planificación Semanal de Comidas Familiares</h2>
+      <p style="font-size:0.86rem; color:var(--muted); margin-bottom:14px;">Planificar el menú antes de ir al súper evita compras impulsivas y desperdicio de alimentos.</p>
+      <div class="menu-grid" id="menuGrid"></div>
+    </div>
+  </div>
+
+  <div id="tab-costeo" class="section">
+    <div class="card">
+      <h2>🍲 Crear o Seleccionar Receta para Costear</h2>
+      <div class="form-grid">
+        <div><label>Nombre de la Receta / Plato</label><input type="text" id="recName" placeholder="Ej. Arroz con pollo familiar"></div>
+        <div><label>Porciones / Platos que rinde</label><input type="number" id="recPortions" min="1" value="4"></div>
+        <div><label>Precio de Venta por Plato ($ - opcional)</label><input type="number" id="recSalePrice" step="0.01" placeholder="0.00"></div>
+        <div><button class="btn btn-primary" style="width:100%; justify-content:center;" onclick="saveRecipeHeader()">+ Crear Receta</button></div>
+      </div>
+    </div>
+
+    <div class="card" id="activeRecipeCard" style="display:none;">
+      <h2>
+        <span>📝 Ingredientes de: <strong id="activeRecTitle"></strong></span>
+        <select id="recipeSelector" style="width:auto; max-width:260px;" onchange="selectRecipe(this.value)"></select>
+      </h2>
+
+      <div class="kpi-grid" style="margin-top:12px;">
+        <div class="kpi blue"><div class="kpi-label">Costo Total de la Receta</div><div class="kpi-val" id="recTotalCost">$0.00</div></div>
+        <div class="kpi green"><div class="kpi-label">Costo Real por 1 Plato</div><div class="kpi-val" id="recUnitCost">$0.00</div></div>
+        <div class="kpi amber"><div class="kpi-label">Ganancia por Plato (si vende)</div><div class="kpi-val" id="recProfit">$0.00</div></div>
+      </div>
+
+      <div class="form-grid" style="margin-bottom:16px; background:#f9fafb; padding:14px; border-radius:10px;">
+        <div><label>Ingrediente</label><input type="text" id="ingName" placeholder="Ej. 2 lb de pechuga"></div>
+        <div><label>Costo Usado en Receta ($)</label><input type="number" id="ingCost" step="0.01" placeholder="0.00"></div>
+        <div><button class="btn btn-primary" style="width:100%; justify-content:center;" onclick="addIngredient()">+ Agregar Ingrediente</button></div>
+        <div><button class="btn btn-danger" style="width:100%; justify-content:center;" onclick="deleteCurrentRecipe()">Eliminar Receta</button></div>
+      </div>
+
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr><th>Ingrediente</th><th>Costo en esta preparación</th><th>% del Costo</th><th></th></tr>
+          </thead>
+          <tbody id="ingTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+const GOOGLE_CLIENT_ID = "1040894433942-9u3red6m7v1lgebl3oet5pkmmevc2ttl.apps.googleusercontent.com";
+const DRIVE_SCOPES = "https://www.googleapis.com/auth/drive.appdata";
+const DRIVE_FILE_NAME = "finanzas_hogar_comidas_costeo_backup.json";
+
+let tokenClient = null;
+let googleAccessToken = null;
+let driveFileId = null;
+
+const DAYS = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"];
+
+const DEFAULT_SHOP = [
+  { id: 1, name: "Pechuga de pollo (3 lb)", cat: "Carnes y Proteínas", qty: 1, price: 9.50, done: false },
+  { id: 2, name: "Arroz blanco (5 lb)", cat: "Abarrotes y Granos", qty: 1, price: 4.80, done: true },
+  { id: 3, name: "Cartón de huevos (30 un.)", cat: "Lácteos y Huevos", qty: 1, price: 6.20, done: false },
+  { id: 4, name: "Tomate, cebolla y pimiento", cat: "Frutas y Verduras", qty: 1, price: 5.50, done: false },
+  { id: 5, name: "Plátano verde y papas", cat: "Frutas y Verduras", qty: 1, price: 4.00, done: false }
+];
+
+const DEFAULT_MENU = {
+  "Lunes": { d: "Avena con fruta y huevo", a: "Arroz con pollo y ensalada", c: "Sopa de verduras y pan" },
+  "Martes": { d: "Tostadas con queso y café", a: "Lentejas estofadas con carne", c: "Tortilla de huevo y ensalada" },
+  "Miércoles": { d: "Batido de guineo y pan", a: "Pescado al horno con papas", c: "Crema de zapallo" },
+  "Jueves": { d: "Huevos revueltos con tomate", a: "Seco de pollo con arroz", c: "Sánduche integral" },
+  "Viernes": { d: "Panqueques caseros", a: "Tallarín con carne molida", c: "Fruta picada y yogur" },
+  "Sábado": { d: "Bolón de verde / Desayuno especial", a: "Sancocho o caldo casero", c: "Noche de tacos caseros" },
+  "Domingo": { d: "Cereal o tostadas", a: "Almuerzo familiar dominical", c: "Té y galletas / Cena ligera" }
+};
+
+const DEFAULT_RECIPES = [
+  {
+    id: 1,
+    name: "Arroz con Pollo Casero",
+    portions: 6,
+    salePrice: 4.50,
+    ingredients: [
+      { name: "2 lb pechuga de pollo", cost: 6.40 },
+      { name: "2 lb arroz", cost: 2.00 },
+      { name: "Verduras (zanahoria, arveja, pimiento)", cost: 2.20 },
+      { name: "Condimentos, aceite y gas", cost: 1.40 }
+    ]
+  }
+];
+
+let foodData = {
+  familyName: "",
+  shop: JSON.parse(JSON.stringify(DEFAULT_SHOP)),
+  menu: JSON.parse(JSON.stringify(DEFAULT_MENU)),
+  recipes: JSON.parse(JSON.stringify(DEFAULT_RECIPES)),
+  selectedRecipeId: 1
+};
+
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.style.display = "block";
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => { t.style.display = "none"; }, 3500);
+}
+
+function loadLocal() {
+  try {
+    const raw = localStorage.getItem("finanzas_comidas_v2");
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && Array.isArray(parsed.shop)) {
+        foodData = parsed;
+      }
+    }
+    // Sincronizar apellido desde presupuesto si está vacío
+    if (!foodData.familyName) {
+      const mainRaw = localStorage.getItem("finanzas_hogar_v5");
+      if (mainRaw) {
+        const mainParsed = JSON.parse(mainRaw);
+        if (mainParsed && mainParsed.familyName) foodData.familyName = mainParsed.familyName;
+      }
+    }
+  } catch (e) {
+    console.error(e);
+  }
+  document.getElementById("familyName").value = foodData.familyName || "";
+}
+
+function saveLocal(skipDrive) {
+  foodData.familyName = document.getElementById("familyName").value;
+  try {
+    localStorage.setItem("finanzas_comidas_v2", JSON.stringify(foodData));
+    const now = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    document.getElementById("lastSaved").textContent = "✅ Guardado local (" + now + ")";
+  } catch (e) {
+    console.error(e);
+  }
+  if (!skipDrive && googleAccessToken) {
+    clearTimeout(window._driveDebounce);
+    window._driveDebounce = setTimeout(() => syncToDrive(true), 2500);
+  }
+}
+
+function resetToZero() {
+  if (!confirm("¿Deseas limpiar la lista de compras, el menú semanal y las recetas para empezar en $0.00?")) return;
+  foodData.shop = [];
+  foodData.menu = {};
+  DAYS.forEach(d => foodData.menu[d] = { d: "", a: "", c: "" });
+  foodData.recipes = [];
+  foodData.selectedRecipeId = null;
+  saveLocal();
+  renderAll();
+  showToast("🧹 Comidas y costeo limpios en $0.00");
+}
+
+function loadExampleData(askConfirm) {
+  if (askConfirm && (foodData.shop.length > 0 || foodData.recipes.length > 0)) {
+    if (!confirm("¿Cargar los datos de ejemplo? Esto reemplazará la lista y recetas actuales.")) return;
+  }
+  foodData.shop = JSON.parse(JSON.stringify(DEFAULT_SHOP));
+  foodData.menu = JSON.parse(JSON.stringify(DEFAULT_MENU));
+  foodData.recipes = JSON.parse(JSON.stringify(DEFAULT_RECIPES));
+  foodData.selectedRecipeId = 1;
+  saveLocal();
+  renderAll();
+  showToast("✨ Ejemplo de comidas y costeo cargado");
+}
+
+function showTab(tabId, btn) {
+  document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+  document.getElementById("tab-" + tabId).classList.add("active");
+  if (btn) btn.classList.add("active");
+  renderAll();
+}
+
+function fmt(n) {
+  return "$" + (n || 0).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+
+// --- SUPERMERCADO ---
+function addShopItem() {
+  const name = document.getElementById("shopName").value.trim();
+  const cat = document.getElementById("shopCat").value;
+  const qty = parseFloat(document.getElementById("shopQty").value) || 1;
+  const price = parseFloat(document.getElementById("shopPrice").value) || 0;
+  if (!name) return alert("Escribe el nombre del producto.");
+  foodData.shop.push({ id: Date.now(), name, cat, qty, price, done: false });
+  document.getElementById("shopName").value = "";
+  document.getElementById("shopPrice").value = "";
+  saveLocal();
+  renderAll();
+  showToast("🛒 Producto agregado");
+}
+
+function toggleShopItem(id) {
+  const item = foodData.shop.find(i => i.id === id);
+  if (item) item.done = !item.done;
+  saveLocal();
+  renderAll();
+}
+
+function deleteShopItem(id) {
+  foodData.shop = foodData.shop.filter(i => i.id !== id);
+  saveLocal();
+  renderAll();
+}
+
+function clearCheckedShop() {
+  foodData.shop = foodData.shop.filter(i => !i.done);
+  saveLocal();
+  renderAll();
+  showToast("🗑️ Productos marcados eliminados");
+}
+
+// --- MENU ---
+function updateMenu(day, meal, val) {
+  if (!foodData.menu[day]) foodData.menu[day] = { d: "", a: "", c: "" };
+  foodData.menu[day][meal] = val;
+  saveLocal();
+}
+
+// --- COSTEO ---
+function saveRecipeHeader() {
+  const name = document.getElementById("recName").value.trim();
+  const portions = parseInt(document.getElementById("recPortions").value) || 1;
+  const salePrice = parseFloat(document.getElementById("recSalePrice").value) || 0;
+  if (!name) return alert("Escribe el nombre de la receta.");
+  const newId = Date.now();
+  foodData.recipes.push({ id: newId, name, portions, salePrice, ingredients: [] });
+  foodData.selectedRecipeId = newId;
+  document.getElementById("recName").value = "";
+  document.getElementById("recSalePrice").value = "";
+  saveLocal();
+  renderAll();
+  showToast("🍲 Receta creada");
+}
+
+function selectRecipe(id) {
+  foodData.selectedRecipeId = parseInt(id);
+  saveLocal();
+  renderAll();
+}
+
+function addIngredient() {
+  const rec = foodData.recipes.find(r => r.id === foodData.selectedRecipeId);
+  if (!rec) return;
+  const name = document.getElementById("ingName").value.trim();
+  const cost = parseFloat(document.getElementById("ingCost").value);
+  if (!name || isNaN(cost) || cost < 0) return alert("Ingresa el ingrediente y su costo válido.");
+  rec.ingredients.push({ name, cost });
+  document.getElementById("ingName").value = "";
+  document.getElementById("ingCost").value = "";
+  saveLocal();
+  renderAll();
+}
+
+function deleteIngredient(idx) {
+  const rec = foodData.recipes.find(r => r.id === foodData.selectedRecipeId);
+  if (!rec) return;
+  rec.ingredients.splice(idx, 1);
+  saveLocal();
+  renderAll();
+}
+
+function deleteCurrentRecipe() {
+  if (!confirm("¿Eliminar esta receta completa?")) return;
+  foodData.recipes = foodData.recipes.filter(r => r.id !== foodData.selectedRecipeId);
+  foodData.selectedRecipeId = foodData.recipes.length > 0 ? foodData.recipes[0].id : null;
+  saveLocal();
+  renderAll();
+}
+
+function renderAll() {
+  // Render Súper
+  let total = 0, bought = 0;
+  const shopBody = document.getElementById("shopTableBody");
+  if (foodData.shop.length === 0) {
+    shopBody.innerHTML = `<tr><td colspan="7" style="text-align:center; color:var(--muted);">Tu lista de compras está vacía.</td></tr>`;
+  } else {
+    shopBody.innerHTML = foodData.shop.map(item => {
+      const sub = (item.qty || 1) * (item.price || 0);
+      total += sub;
+      if (item.done) bought += sub;
+      return `<tr style="${item.done ? 'opacity:0.55; text-decoration:line-through;' : ''}">
+        <td><input type="checkbox" style="width:18px; height:18px;" ${item.done ? 'checked' : ''} onchange="toggleShopItem(${item.id})"></td>
+        <td><strong>${item.name}</strong></td>
+        <td>${item.cat}</td>
+        <td>${item.qty}</td>
+        <td>${fmt(item.price)}</td>
+        <td style="font-weight:700;">${fmt(sub)}</td>
+        <td><button class="btn btn-danger" onclick="deleteShopItem(${item.id})">✕</button></td>
+      </tr>`;
+    }).join("");
+  }
+  document.getElementById("kpiShopTotal").textContent = fmt(total);
+  document.getElementById("kpiShopBought").textContent = fmt(bought);
+  document.getElementById("kpiShopPending").textContent = fmt(total - bought);
+
+  // Render Menú
+  document.getElementById("menuGrid").innerHTML = DAYS.map(day => {
+    const m = foodData.menu[day] || { d: "", a: "", c: "" };
+    return `<div class="day-card">
+      <h3>${day}</h3>
+      <div class="day-field"><span>☀️ Desayuno</span><input type="text" value="${m.d || ''}" placeholder="Ej. Avena y fruta" oninput="updateMenu('${day}','d',this.value)"></div>
+      <div class="day-field"><span>🍲 Almuerzo</span><input type="text" value="${m.a || ''}" placeholder="Ej. Pollo con arroz" oninput="updateMenu('${day}','a',this.value)"></div>
+      <div class="day-field"><span>🌙 Cena</span><input type="text" value="${m.c || ''}" placeholder="Ej. Sopa ligera" oninput="updateMenu('${day}','c',this.value)"></div>
+    </div>`;
+  }).join("");
+
+  // Render Costeo
+  const recCard = document.getElementById("activeRecipeCard");
+  if (!foodData.recipes || foodData.recipes.length === 0) {
+    recCard.style.display = "none";
+  } else {
+    recCard.style.display = "block";
+    if (!foodData.recipes.some(r => r.id === foodData.selectedRecipeId)) {
+      foodData.selectedRecipeId = foodData.recipes[0].id;
+    }
+    const rec = foodData.recipes.find(r => r.id === foodData.selectedRecipeId);
+    document.getElementById("activeRecTitle").textContent = `${rec.name} (${rec.portions} platos)`;
+    document.getElementById("recipeSelector").innerHTML = foodData.recipes
+      .map(r => `<option value="${r.id}" ${r.id === rec.id ? 'selected' : ''}>${r.name}</option>`).join("");
+
+    const totalCost = rec.ingredients.reduce((s, i) => s + (i.cost || 0), 0);
+    const unitCost = rec.portions > 0 ? totalCost / rec.portions : totalCost;
+    const profit = rec.salePrice > 0 ? (rec.salePrice - unitCost) : 0;
+
+    document.getElementById("recTotalCost").textContent = fmt(totalCost);
+    document.getElementById("recUnitCost").textContent = fmt(unitCost);
+    document.getElementById("recProfit").textContent = rec.salePrice > 0 ? fmt(profit) : "N/A";
+
+    document.getElementById("ingTableBody").innerHTML = rec.ingredients.length === 0
+      ? `<tr><td colspan="4" style="text-align:center; color:var(--muted);">Agrega los ingredientes arriba para calcular el costo.</td></tr>`
+      : rec.ingredients.map((ing, idx) => {
+          const pct = totalCost > 0 ? ((ing.cost / totalCost) * 100).toFixed(1) : 0;
+          return `<tr>
+            <td><strong>${ing.name}</strong></td>
+            <td>${fmt(ing.cost)}</td>
+            <td>${pct}%</td>
+            <td><button class="btn btn-danger" onclick="deleteIngredient(${idx})">✕</button></td>
+          </tr>`;
+        }).join("");
+  }
+}
+
+// --- EXPORT / IMPORT ---
+function exportJSON() {
+  saveLocal(true);
+  const fam = (foodData.familyName || "Familia").trim().replace(/[^a-zA-Z0-9_-]/g, "_");
+  const blob = new Blob([JSON.stringify(foodData, null, 2)], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `Comidas_Costeo_${fam}_${new Date().toISOString().split("T")[0]}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+  showToast("💾 Respaldo de comidas descargado");
+}
+
+function importJSON(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    try {
+      const parsed = JSON.parse(e.target.result);
+      if (parsed && Array.isArray(parsed.shop)) {
+        foodData = parsed;
+        document.getElementById("familyName").value = foodData.familyName || "";
+        saveLocal();
+        renderAll();
+        showToast("📂 Datos de comidas cargados");
+      } else {
+        alert("El archivo no corresponde a Comidas y Costeo.");
+      }
+    } catch (err) {
+      alert("Error al leer el archivo.");
+    }
+  };
+  reader.readAsText(file);
+  event.target.value = "";
+}
+
+// --- GOOGLE DRIVE SYNC ---
+function handleDriveAuth() {
+  if (typeof google === "undefined" || !google.accounts || !google.accounts.oauth2) {
+    return alert("Aún cargando los servicios de Google. Intenta de nuevo en 2 segundos.");
+  }
+  if (!tokenClient) {
+    tokenClient = google.accounts.oauth2.initTokenClient({
+      client_id: GOOGLE_CLIENT_ID,
+      scope: DRIVE_SCOPES,
+      callback: async (resp) => {
+        if (resp.error) {
+          console.error(resp);
+          return alert("No se pudo iniciar sesión con Google: " + resp.error);
+        }
+        googleAccessToken = resp.access_token;
+        document.getElementById("driveBtn").textContent = "✅ Conectado a Google Drive";
+        document.getElementById("driveBtn").classList.add("connected");
+        document.getElementById("driveSyncBtn").style.display = "inline-flex";
+        document.getElementById("driveStatus").textContent = "☁️ Conectado a tu Google Drive personal";
+        await loadFromDrive();
+      }
+    });
+  }
+  tokenClient.requestAccessToken({ prompt: "" });
+}
+
+async function loadFromDrive() {
+  if (!googleAccessToken) return;
+  try {
+    showToast("☁️ Buscando tus comidas y recetas en Google Drive...");
+    const q = encodeURIComponent(`name='${DRIVE_FILE_NAME}' and 'appDataFolder' in parents and trashed=false`);
+    const listRes = await fetch(`https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&q=${q}&fields=files(id,name,modifiedTime)`, {
+      headers: { Authorization: "Bearer " + googleAccessToken }
+    });
+    const listData = await listRes.json();
+    if (listData.files && listData.files.length > 0) {
+      driveFileId = listData.files[0].id;
+      const fileRes = await fetch(`https://www.googleapis.com/drive/v3/files/${driveFileId}?alt=media`, {
+        headers: { Authorization: "Bearer " + googleAccessToken }
+      });
+      const remoteData = await fileRes.json();
+      if (remoteData && Array.isArray(remoteData.shop)) {
+        foodData = remoteData;
+        document.getElementById("familyName").value = foodData.familyName || "";
+        saveLocal(true);
+        renderAll();
+        showToast("☁️ Comidas y recetas cargadas desde Google Drive");
+      }
+    } else {
+      await syncToDrive(true);
+      showToast("☁️ Copia inicial creada en tu Google Drive");
+    }
+  } catch (err) {
+    console.error("Error cargando de Drive:", err);
+    showToast("⚠️ Error al leer Google Drive");
+  }
+}
+
+async function syncToDrive(silent) {
+  if (!googleAccessToken) return;
+  try {
+    const boundary = "-------314159265358979323846";
+    const metadata = driveFileId
+      ? { name: DRIVE_FILE_NAME, mimeType: "application/json" }
+      : { name: DRIVE_FILE_NAME, mimeType: "application/json", parents: ["appDataFolder"] };
+
+    const body =
+      `--${boundary}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n` +
+      JSON.stringify(metadata) +
+      `\r\n--${boundary}\r\nContent-Type: application/json\r\n\r\n` +
+      JSON.stringify(foodData) +
+      `\r\n--${boundary}--`;
+
+    const url = driveFileId
+      ? `https://www.googleapis.com/upload/drive/v3/files/${driveFileId}?uploadType=multipart`
+      : `https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart`;
+    const method = driveFileId ? "PATCH" : "POST";
+
+    const res = await fetch(url, {
+      method,
+      headers: {
+        Authorization: "Bearer " + googleAccessToken,
+        "Content-Type": `multipart/related; boundary="${boundary}"`
+      },
+      body
+    });
+    const result = await res.json();
+    if (result.id) driveFileId = result.id;
+    const now = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    document.getElementById("driveStatus").textContent = "☁️ Sincronizado con Google Drive (" + now + ")";
+    if (!silent) showToast("☁️ Guardado en Google Drive");
+  } catch (err) {
+    console.error("Error guardando en Drive:", err);
+    if (!silent) showToast("⚠️ No se pudo guardar en Drive");
+  }
+}
+
+window.addEventListener("DOMContentLoaded", () => {
+  loadLocal();
+  renderAll();
+});
+</script>
+</body>
+</html>
